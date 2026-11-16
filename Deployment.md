@@ -102,6 +102,7 @@ Merge the first pull request to `main` (or press *Run workflow* on the workflow'
 **`deploy`** runs only for `main`, after `check` passes, one at a time:
 1. Writes the SSH key and the server's host key.
 2. Runs [`tools/deploy.sh`](https://github.com/squirrelworks-projects/learning-lab/blob/main/tools/deploy.sh):
+   - **safety check:** `DEPLOY_PATH` must be absolute, and the folder must be empty or already contain `play.html`. The web hotel hosts other sites, and this stops `rsync --delete` from ever wiping one of them because of a wrong path,
    - writes `REVISION` (commit hash and time; blocked from the web),
    - `rsync --delete` of the repo to `DEPLOY_PATH`, using [`tools/deploy-filter.txt`](https://github.com/squirrelworks-projects/learning-lab/blob/main/tools/deploy-filter.txt): uploaded images in `media/`, both config files and the development files (`.git`, `.github`, `.wiki`, `tools/`, `dev-router.php`, `*.md`) are never uploaded **and never deleted** on the server,
    - `php database/migrate.php` on the server.
@@ -125,6 +126,7 @@ It deploys your working copy as it is, so check out `main` first.
 ### When a deploy fails
 | Symptom in the log | Fix |
 |---|---|
+| `Refusing to deploy: … not a Learning Lab site` | `DEPLOY_PATH` points at a folder with other content. Fix the variable; never empty another site's folder to get past it. |
 | `Permission denied (publickey)` | The public key isn't added in simply.com, or `SSH_USER` is wrong |
 | `rsync: command not found` | Ask simply.com support, or deploy by hand with SFTP |
 | `Config error: No config file found` | `learning-lab.config.php` is not in the folder above `DEPLOY_PATH` |
