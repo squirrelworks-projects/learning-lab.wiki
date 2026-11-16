@@ -82,7 +82,7 @@ Repository → *Settings* → *Branches* → add a rule (or ruleset) for `main`:
 - Allow only squash merging (*Settings → General → Pull Requests*), and turn on “Automatically delete head branches”.
 
 ### 4. Moodle address
-In the root `.htaccess`, replace `https://moodle.example.dk` in the `frame-ancestors` line with your Moodle's address. Without it, browsers refuse to show the player inside Moodle. This goes through a normal pull request.
+The `frame-ancestors` line in the root `.htaccess` lists the Moodle sites allowed to embed `play.html`. It is currently set to `https://moodle.techcollege.dk`. To allow another Moodle, add its address to the line (separate addresses with spaces) in a normal pull request. If an address is missing, the browser shows "<domain> refused to connect" inside the Moodle iframe. That error comes from this header, not from CORS.
 
 ### 5. First deploy
 Merge the first pull request to `main` (or press *Run workflow* on the workflow's page). The deploy uploads the code, and `migrate.php` sees an empty database and creates the `learninglab_` tables. Then open `https://<subdomain>/admin/` and create the administrator account. Add the other teachers under *Users*.
