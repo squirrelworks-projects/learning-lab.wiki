@@ -21,6 +21,7 @@ Learning Lab is a collection of small JavaScript exercises (**modules**) that te
 
 ```
 learning-lab/                  ← the site root (upload this folder's contents to public_html)
+  index.html                   redirects the bare site address to admin/
   play.html                    player page – the address Moodle embeds
   player/                      player code (js/, css/)
   admin/                       teacher admin (index.html, js/, css/)
