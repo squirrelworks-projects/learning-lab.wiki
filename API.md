@@ -43,7 +43,7 @@ A small JSON API in plain PHP 8.1+ with PDO, no framework and no Composer. Every
 - `api/index.php` – front controller. Loads the bootstrap and config, connects to the database, registers the routes and dispatches.
 - `api/routes.php` – every route in one list. **Add new routes here and document them below.**
 - `api/config.sample.php` – template for the config file. See [Deployment](Deployment#config).
-- `api/src/bootstrap.php` – `loadConfig()` (finds the config, see [Deployment](Deployment#config)), `defaultConfig()`, the autoloader for `LearningLab\…` classes (`api/src/<Namespace>/<Class>.php`), and the handlers that turn uncaught errors into JSON (`HttpError` → its status; anything else → 500, with the message only when `debug` is true).
+- `api/src/bootstrap.php` – `ROOT_DIR` (the site root), `loadConfig()` (finds the config, see [Deployment](Deployment#config)), `defaultConfig()`, the autoloader for `LearningLab\…` classes (`api/src/<Namespace>/<Class>.php`), and the handlers that turn uncaught errors into JSON (`HttpError` → its status; anything else → 500, with the message only when `debug` is true).
 - `api/src/Config.php` – `Config::get('key')` reads the loaded config.
 
 ### HTTP

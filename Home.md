@@ -2,7 +2,7 @@
 
 Learning Lab is a collection of small JavaScript training modules that teachers set up in an admin and students open in an iframe in Moodle. The first module is **Match Word** (drag technical terms onto a screenshot of a web page). Teachers create assignments in a module, rate them by difficulty (green, yellow, red, black), and group assignments from any modules into courses.
 
-Built with plain HTML, CSS and JavaScript ES modules (MVC + atomic design, no build step) and a small PHP + MySQL API, hosted on simply.com.
+Built with plain HTML, CSS and JavaScript ES modules (MVC + atomic design, no build step) and a small PHP + MySQL API, hosted on a subdomain on simply.com. Every merge to `main` is checked and deployed automatically ([Deployment](Deployment)); the git rules are in `CLAUDE.md`.
 
 ## Pages
 
@@ -13,7 +13,7 @@ Built with plain HTML, CSS and JavaScript ES modules (MVC + atomic design, no bu
 - **[Components](Components)**: every atom, molecule, organism and template in the shared code, the player, the admin and the modules.
 - **[Modules](Modules)**: every other JavaScript file: core helpers, models, views and controllers.
 - **[Design-Tokens](Design-Tokens)**: all CSS custom properties and the rules for using them.
-- **[Deployment](Deployment)**: running it locally, the config file, and putting it on simply.com.
+- **[Deployment](Deployment)**: running it locally, the config file, the GitHub Actions checks, and the automatic deploy to simply.com.
 
 ## Quick links
 

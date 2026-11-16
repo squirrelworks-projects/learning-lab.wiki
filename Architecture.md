@@ -14,7 +14,7 @@ Learning Lab is a collection of small JavaScript exercises (**modules**) that te
           │  Router → Controllers → Db (PDO)                                            │
           └──────────────────────────────────────┬──────────────────────────────────────┘
                                                  ▼
-                    MySQL / MariaDB: users, assignments, courses, course_items, attempt_stats, media
+        MySQL / MariaDB (shared database): learninglab_users, _assignments, _courses, _course_items, _attempt_stats, _media
 ```
 
 ## Folder layout
@@ -28,9 +28,10 @@ learning-lab/                  ← the site root (upload this folder's contents 
   shared/                      tokens, base CSS, shared components, api.js, dom.js
   api/                         PHP JSON API (index.php, routes.php, src/)
   media/                       uploaded images (written by the API)
-  database/schema.sql          create the tables (blocked from the web)
-  tools/check-wiki.sh          wiki coverage check
-  dev-router.php               local development with `php -S` (blocked from the web)
+  database/                    schema.sql, migrations/, migrate.php (blocked from the web)
+  tools/                       wiki/import checks, API test, deploy script (never uploaded)
+  .github/                     GitHub Actions: checks on every PR, deploy on main
+  dev-router.php               local development with `php -S` (never uploaded)
   .htaccess                    security headers, frame-ancestors for play.html
 ```
 
@@ -95,4 +96,6 @@ The admin's *Share and embed* panel gives the link and an iframe code:
 | Hash router in the admin | Works without server rewrite rules. |
 | Each assignment holds its own content | Simple and safe: editing one assignment never changes another. Duplicate to reuse. |
 | Every teacher edits everything, with `version` | A shared library for the team, without silent overwrites. |
+| `learninglab_` table prefix | The simply.com database is shared with other sites. |
+| GitHub Actions deploy on every merge to `main` | Production only (proof of concept); checks must pass first; no manual uploads. |
 | No student identities (LTI not used) | GDPR: nothing personal to protect. Grade passback would need LTI 1.3 later. |

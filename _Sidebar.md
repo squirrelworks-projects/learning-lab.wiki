@@ -18,3 +18,6 @@
 - [Modules (JavaScript)](Modules)
 - [Design tokens](Design-Tokens)
 - [Deployment](Deployment)
+  - [One-time setup](Deployment#one-time-setup)
+  - [How a deploy works](Deployment#how-a-deploy-works)
+  - [Rolling back](Deployment#rolling-back)
