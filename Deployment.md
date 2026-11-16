@@ -10,7 +10,7 @@ branch ─▶ pull request ─▶ check job ─▶ squash-merge to main ─▶ c
 
 ## Requirements
 
-- PHP **8.1 or newer** with `pdo_mysql`, `fileinfo` and `mbstring` (standard on simply.com; choose the version under *Website → PHP version*). CI tests 8.1; 8.3 is tested locally.
+- PHP **8.1 or newer** with `pdo_mysql`, `fileinfo` and `mbstring` (standard on simply.com; choose the version under *Website → PHP version*). CI tests 8.1 (oldest supported) and 8.5 (what simply.com runs).
 - MySQL 5.7+ or MariaDB 10.3+ (MariaDB 10.11 is tested).
 - Apache with `mod_rewrite` and `mod_headers` (simply.com's Linux hosting). The `.htaccess` files do the rest.
 - https (free on simply.com). The clipboard functions and secure cookies need it.
@@ -78,7 +78,7 @@ Repository → *Settings* → *Secrets and variables* → *Actions*:
 
 Repository → *Settings* → *Branches* → add a rule (or ruleset) for `main`:
 - Require a pull request before merging.
-- Require status checks to pass: **`check`**.
+- Require status checks to pass: **`check (PHP 8.1)`** and **`check (PHP 8.5)`**.
 - Allow only squash merging (*Settings → General → Pull Requests*), and turn on “Automatically delete head branches”.
 
 ### 4. Moodle address
@@ -94,7 +94,7 @@ Merge the first pull request to `main` (or press *Run workflow* on the workflow'
 [`.github/workflows/check-and-deploy.yml`](https://github.com/squirrelworks-projects/learning-lab/blob/main/.github/workflows/check-and-deploy.yml) has two jobs.
 
 **`check`** runs on every pull request and every push:
-1. PHP syntax (`php -l`, PHP 8.1) and JavaScript syntax (`node --check`).
+1. Everything below runs twice, on PHP 8.1 and 8.5. PHP syntax (`php -l`) and JavaScript syntax (`node --check`).
 2. `node tools/check-imports.mjs` – every import points to a file that exports the name.
 3. The wiki coverage check against the pushed wiki (`tools/check-wiki.sh`). **Push the wiki before the code.**
 4. `migrate.php` on an empty MariaDB 10.11, twice (the second run must change nothing), then `tools/api-test.sh` against `php -S`.
