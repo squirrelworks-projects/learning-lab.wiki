@@ -110,6 +110,11 @@ Merge the first pull request to `main` (or press *Run workflow* on the workflow'
 
 The GitHub *Environments* page (`production`) shows every deploy and its commit. The server's `REVISION` file shows what is live.
 
+### Working with Claude Code
+Claude Code in VS Code follows the step list in `CLAUDE.md` (section 4): it makes the branch, the change, the wiki update and the commits, pushes the wiki and the branch, opens the pull request with `gh`, and waits for the checks. **It always asks before merging**, because merging deploys. After your OK it merges, follows the deploy until “Live site OK”, and tells you it is live.
+
+One-time setup on your computer: install the GitHub CLI (`winget install GitHub.cli`) and log in with `gh auth login` (GitHub.com → HTTPS → log in with a web browser). [`.claude/settings.json`](https://github.com/squirrelworks-projects/learning-lab/blob/main/.claude/settings.json) lets Claude Code run the everyday git and `gh` commands without asking, always asks before `gh pr merge`, `git revert`, `git reset` and `git rebase`, and blocks pushing to `main`, force-pushing, merging with `--admin`, and reading the config files and SSH keys.
+
 ### Deploying by hand
 From Linux, macOS or WSL (Git Bash on Windows has no `rsync`):
 ```bash
